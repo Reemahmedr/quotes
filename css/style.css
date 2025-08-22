@@ -1,0 +1,239 @@
+.quotes .title h1 {
+    font-size: 5rem;
+    font-family: DancingScript-Bold;
+}
+
+.quotes .title p {
+    font-size: 2.1875rem;
+    font-family: roboto;
+}
+
+
+.quote.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.quote {
+    text-align: center;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #fff;
+    border-radius: .75rem;
+    transition: opacity 0.1s, transform 0.1s;
+    opacity: 0;
+    transform: translateY(.125rem);
+}
+
+.dice-container {
+    perspective: 62.5rem;
+}
+
+.dice {
+    position: relative;
+    width: 6.25rem;
+    height: 6.25rem;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.face {
+    position: absolute;
+    width: 6.25rem;
+    height: 6.25rem;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: .5rem;
+    display: grid;
+    gap: .625rem;
+    padding: .625rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.dot {
+    background-color: #0dcaf0;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    justify-self: center;
+    align-self: center;
+}
+
+.front {
+    transform: rotateY(0deg) translateZ(3.125rem);
+    grid-template-areas:
+        ". . ."
+        ". a ."
+        ". . .";
+    color: aqua;
+}
+
+.front .dot:nth-child(1) {
+    grid-area: a;
+}
+
+.back {
+    transform: rotateY(180deg) translateZ(3.125rem);
+    grid-template-areas:
+        "a . b"
+        "c . d"
+        "e . f";
+}
+
+.back .dot:nth-child(1) {
+    grid-area: a;
+}
+
+.back .dot:nth-child(2) {
+    grid-area: b;
+}
+
+.back .dot:nth-child(3) {
+    grid-area: c;
+}
+
+.back .dot:nth-child(4) {
+    grid-area: d;
+}
+
+.back .dot:nth-child(5) {
+    grid-area: e;
+}
+
+.back .dot:nth-child(6) {
+    grid-area: f;
+}
+
+.right {
+    transform: rotateY(90deg) translateZ(3.125rem);
+    grid-template-areas:
+        "a . ."
+        ". b ."
+        ". . c";
+}
+
+.right .dot:nth-child(1) {
+    grid-area: a;
+}
+
+.right .dot:nth-child(2) {
+    grid-area: b;
+}
+
+.right .dot:nth-child(3) {
+    grid-area: c;
+}
+
+.left {
+    transform: rotateY(270deg) translateZ(3.125rem);
+    grid-template-areas:
+        "a . b"
+        ". . ."
+        "c . d";
+}
+
+.left .dot:nth-child(1) {
+    grid-area: a;
+}
+
+.left .dot:nth-child(2) {
+    grid-area: b;
+}
+
+.left .dot:nth-child(3) {
+    grid-area: c;
+}
+
+.left .dot:nth-child(4) {
+    grid-area: d;
+}
+
+.top {
+    transform: rotateX(90deg) translateZ(3.125rem);
+    grid-template-areas:
+        "a . b"
+        ". c ."
+        "d . e";
+}
+
+.top .dot:nth-child(1) {
+    grid-area: a;
+}
+
+.top .dot:nth-child(2) {
+    grid-area: b;
+}
+
+.top .dot:nth-child(3) {
+    grid-area: c;
+}
+
+.top .dot:nth-child(4) {
+    grid-area: d;
+}
+
+.top .dot:nth-child(5) {
+    grid-area: e;
+}
+
+.bottom {
+    transform: rotateX(-90deg) translateZ(3.125rem);
+    grid-template-areas:
+        "a . ."
+        ". . ."
+        ". . b";
+}
+
+.bottom .dot:nth-child(1) {
+    grid-area: a;
+}
+
+.bottom .dot:nth-child(2) {
+    grid-area: b;
+}
+
+@keyframes rotateDice {
+    from {
+        transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+
+    to {
+        transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+    }
+}
+
+.spin {
+    animation: rotateDice 2s ease-in-out forwards;
+}
+
+
+.quotes .quote {
+    font-family: auther;
+    font-size: 1.875rem;
+}
+
+.quotes .auther {
+    font-family: auther;
+    font-size: 1.5rem;
+}
+
+
+/*& font face start */
+
+@font-face {
+    font-family: DancingScript-Bold;
+    src: url(../fonts/DancingScript-Bold.ttf);
+}
+
+@font-face {
+    font-family: roboto;
+    src: url(../fonts/Roboto_Condensed-Regular.ttf);
+}
+
+@font-face {
+    font-family: auther;
+    src: url(../fonts/Caveat-Bold.ttf);
+}
+
+/*& font face end */
